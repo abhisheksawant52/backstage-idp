@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: backstage
+
+commonLabels:
+  app.kubernetes.io/part-of: developer-platform
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - postgres.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+
+# secret.example.yaml is intentionally excluded — create the real Secret
+# out-of-band (sealed-secrets, external-secrets, or `kubectl create secret`).
+
+images:
+  - name: ghcr.io/abhisheksawant52/backstage-idp
+    newTag: latest

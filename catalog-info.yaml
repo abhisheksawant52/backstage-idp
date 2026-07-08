@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage-idp
+  title: Backstage IDP
+  description: Internal developer portal built on Backstage.
+  annotations:
+    github.com/project-slug: abhisheksawant52/backstage-idp
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/kubernetes-id: backstage-idp
+  tags:
+    - backstage
+    - platform
+    - developer-portal
+  links:
+    - url: https://backstage.example.com
+      title: Portal
+      icon: dashboard
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform-team
+  system: developer-platform
+  providesApis:
+    - backstage-catalog-api

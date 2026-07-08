@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.yarn/cache
+.yarn/install-state.gz
+
+# Build output
+dist/
+dist-types/
+packages/*/dist
+packages/*/dist-types
+.techdocs/
+site/
+
+# Environment / secrets
+.env
+*.local
+k8s/secret.yaml
+
+# Logs
+*.log
+yarn-error.log
+npm-debug.log*
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

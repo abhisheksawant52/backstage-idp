@@ -1,0 +1,8 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: developer-platform
+  title: Developer Platform
+  description: The internal developer platform and its supporting services.
+spec:
+  owner: group:default/platform-team

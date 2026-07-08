@@ -1,0 +1,53 @@
+app:
+  # Served by the backend in production; frontend is bundled into the backend.
+  baseUrl: https://backstage.example.com
+
+backend:
+  baseUrl: https://backstage.example.com
+  listen:
+    port: 7007
+  auth:
+    keys:
+      - secret: ${BACKEND_SECRET}
+  cors:
+    origin: https://backstage.example.com
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      ssl:
+        rejectUnauthorized: false
+  cache:
+    store: memory
+    # For multi-replica deployments prefer a shared Redis cache:
+    # store: redis
+    # connection: ${REDIS_CONNECTION}
+
+auth:
+  environment: production
+  providers:
+    github:
+      production:
+        clientId: ${AUTH_GITHUB_CLIENT_ID}
+        clientSecret: ${AUTH_GITHUB_CLIENT_SECRET}
+        signIn:
+          resolvers:
+            - resolver: usernameMatchingUserEntityName
+
+techdocs:
+  builder: "external"
+  generator:
+    runIn: "local"
+  # In production, publish generated docs to object storage rather than local disk.
+  publisher:
+    type: "local"
+    # type: "googleGcs"
+    # googleGcs:
+    #   bucketName: ${TECHDOCS_GCS_BUCKET}
+    # type: "awsS3"
+    # awsS3:
+    #   bucketName: ${TECHDOCS_S3_BUCKET}
+    #   region: ${AWS_REGION}

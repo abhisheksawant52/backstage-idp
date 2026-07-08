@@ -1,2 +1,60 @@
 name: CI
-on: [push]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint YAML
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install yamllint
+        run: pip install yamllint==1.35.1
+      - name: Lint manifests
+        # Skeleton templates use scaffolder ${{ }} placeholders and are excluded
+        # via .yamllint.yaml; lint only the concrete manifests here.
+        run: |
+          yamllint -c .yamllint.yaml \
+            app-config.yaml \
+            app-config.production.yaml \
+            catalog-info.yaml \
+            catalog \
+            k8s \
+            .github/workflows
+
+  validate:
+    name: Validate manifests & Dockerfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint Dockerfile (hadolint)
+        uses: hadolint/hadolint-action@v3
+        with:
+          dockerfile: Dockerfile
+      - name: Render kustomize
+        run: |
+          kubectl kustomize k8s/ > /tmp/rendered.yaml
+          test -s /tmp/rendered.yaml
+      - name: Validate with kubeconform
+        run: |
+          curl -sSLo kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar xzf kubeconform.tar.gz kubeconform
+          ./kubeconform -strict -ignore-missing-schemas -summary /tmp/rendered.yaml

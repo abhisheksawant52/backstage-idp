@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backstage-config
+  namespace: backstage
+  labels:
+    app.kubernetes.io/name: backstage-idp
+data:
+  # Non-secret runtime configuration consumed by the backend via envFrom.
+  APP_BASE_URL: "https://backstage.example.com"
+  BACKEND_BASE_URL: "https://backstage.example.com"
+  POSTGRES_HOST: "backstage-postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_USER: "backstage"
+  NODE_ENV: "production"

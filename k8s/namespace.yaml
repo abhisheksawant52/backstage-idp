@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backstage
+  labels:
+    app.kubernetes.io/name: backstage-idp
+    app.kubernetes.io/part-of: developer-platform

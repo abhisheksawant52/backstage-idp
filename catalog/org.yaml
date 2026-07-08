@@ -1,0 +1,26 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: platform-team
+  title: Platform Team
+  description: Team that owns and operates the internal developer platform.
+spec:
+  type: team
+  profile:
+    displayName: Platform Team
+    email: platform-team@example.com
+  children: []
+  members:
+    - abhisheksawant52
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: abhisheksawant52
+  title: Abhishek Sawant
+spec:
+  profile:
+    displayName: Abhishek Sawant
+    email: abhishekhemant.sawan@hcltech.com
+  memberOf:
+    - platform-team

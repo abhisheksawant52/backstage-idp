@@ -1,0 +1,98 @@
+app:
+  title: Backstage IDP
+  baseUrl: http://localhost:3000
+
+organization:
+  name: Abhishek Sawant
+
+backend:
+  baseUrl: http://localhost:7007
+  listen:
+    port: 7007
+  # Used to sign and encrypt cookies/tokens. Provide via BACKEND_SECRET.
+  auth:
+    keys:
+      - secret: ${BACKEND_SECRET}
+  csp:
+    connect-src: ["'self'", "http:", "https:"]
+  cors:
+    origin: http://localhost:3000
+    methods: [GET, HEAD, PATCH, POST, PUT, DELETE]
+    credentials: true
+  database:
+    client: pg
+    connection:
+      host: ${POSTGRES_HOST}
+      port: ${POSTGRES_PORT}
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+  cache:
+    store: memory
+
+integrations:
+  github:
+    - host: github.com
+      token: ${GITHUB_TOKEN}
+
+proxy:
+  endpoints: {}
+
+techdocs:
+  builder: "local"
+  generator:
+    runIn: "local"
+  publisher:
+    type: "local"
+
+auth:
+  environment: development
+  providers:
+    github:
+      development:
+        clientId: ${AUTH_GITHUB_CLIENT_ID}
+        clientSecret: ${AUTH_GITHUB_CLIENT_SECRET}
+        signIn:
+          resolvers:
+            - resolver: usernameMatchingUserEntityName
+
+scaffolder: {}
+
+catalog:
+  # Rules that determine which entity kinds may be registered.
+  rules:
+    - allow: [Component, System, API, Group, User, Resource, Location, Template]
+  import:
+    entityFilename: catalog-info.yaml
+    pullRequestBranchName: backstage-integration
+  locations:
+    # The portal component and its domain entities.
+    - type: file
+      target: ../../catalog-info.yaml
+    - type: file
+      target: ../../catalog/org.yaml
+    - type: file
+      target: ../../catalog/system.yaml
+    - type: file
+      target: ../../catalog/api.yaml
+    # Software templates available in the scaffolder.
+    - type: file
+      target: ../../templates/nodejs-service/template.yaml
+      rules:
+        - allow: [Template]
+    - type: file
+      target: ../../templates/python-service/template.yaml
+      rules:
+        - allow: [Template]
+
+kubernetes:
+  serviceLocatorMethod:
+    type: multiTenant
+  clusterLocatorMethods:
+    - type: config
+      clusters:
+        - name: local
+          url: ${K8S_CLUSTER_URL}
+          authProvider: serviceAccount
+          serviceAccountToken: ${K8S_SERVICE_ACCOUNT_TOKEN}
+          skipTLSVerify: false
+          caData: ${K8S_CONFIG_CA_DATA}

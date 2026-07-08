@@ -1,0 +1,11 @@
+site_name: Backstage IDP
+site_description: Internal developer portal built on Backstage.
+
+nav:
+  - Home: index.md
+  - Setup: setup.md
+  - Catalog: catalog.md
+  - Templates: templates.md
+
+plugins:
+  - techdocs-core

@@ -1,0 +1,16 @@
+.git
+.github
+**/node_modules
+**/dist
+**/dist-types
+**/*.local
+*.log
+yarn-error.log
+.env
+.env.*
+k8s
+docs
+*.md
+!README.md
+.vscode
+.idea
