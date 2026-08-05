@@ -2,7 +2,7 @@
 
 # ---- Build stage -----------------------------------------------------------
 # Compile TypeScript and produce the backend bundle.
-FROM node:20-bookworm AS builder
+FROM node:25-bookworm AS builder
 WORKDIR /app
 
 # Install dependencies first to leverage Docker layer caching.
@@ -19,7 +19,7 @@ RUN yarn build:backend
 
 # ---- Runtime stage ---------------------------------------------------------
 # Slim image that runs the compiled backend as a non-root user.
-FROM node:20-bookworm-slim AS runtime
+FROM node:25-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
